@@ -1,6 +1,12 @@
 ####Project Description
 A general purpose matrix class which can be used for easily performing matrix manupilation functions like Multiplication, Division, Addition, Substraction and finding Inverse, Determinant, Transpose etc.
 
+####Usage
+
+**_Construction_**
+
+    Matrix result = new Matrix(3, 3);
+
 **_Equality_**
 
     bool result = matrix1 == matrix2;
