@@ -1,84 +1,66 @@
-####Project Description
+**Properties**
 
-A general purpose matrix class which can be used for easily performing matrix manupilation functions like Multiplication, Division, Addition, Substraction and finding Inverse, Determinant, Transpose etc.
+* Rows - Gets the number of rows in the matrix.
+* Columns - Gets the number of columns in the matrix.
 
-####Usage
+**Methods**
 
-**_Construction_**
+* Determinant() - Returns the determinant of the matrix.
+* Adjoint() - Returns the adjoint matrix.
+* Minor(int row, int column) - Returns the minor with respect to the elements represented by the row and the column.
+* IsIdentity() - Returns true if the matrix is an identity matrix otherwise false.
+* IsInvertible() - Returns true if the matrix is invertible, otherwise false.
+* Reset() - Makes the matrix an identity matrix.
+* Clear() - Makes the matrix a zero matrix.
+* Round(int percision) - Rounds the elements to the provided percision.
+
+**Static Methods**
+
+* Round(Matrix mtx, int percision) - Rounds the elements of the provided matrix to the given percision.
+
+**Operators**
+
+* == Equals
+* != Not equal
+* * Multiply (3 overloads)
+* + Addition
+* - Subtract
+* / Division
+* ^ Power of
+* ~ Transpose
+* {"! Inverse"}
+
+**Examples**
+
+_Initializing a matrix object_
 
 ```c#
-Matrix result = new Matrix(3, 3);
+int rows = 3;    //specify the number of rows
+int cols = 3;    //specify the number of columns
+
+//the matrix is a zero matrix by default
+Matrix mtx = new Matrix(rows, cols);
+
+//add code to initialize the elements
+mtx[0, 0] = 11; mtx[0, 1] = 12; mtx[0, 2] = 13;
+mtx[1, 0] = 21; mtx[1, 1] = 22; mtx[1, 2] = 23;
+mtx[2, 0] = 31; mtx[2, 1] = 32; mtx[2, 2] = 33;
 ```
-
-**_Equality_**
-
-```c#
-bool result = matrix1 == matrix2;
-```
-
-**_Inequality_**
+_Performing matrix functions_
 
 ```c#
-bool result = matrix1 != matrix2;
-```
+Matrix mtx1, mtx2, mtxResult;
 
-**_Addition_**
+//code to initialize mtx1 and mtx2 goes here
 
-```c#
-Matrix result = matrix1 + matrix2;
-```
+try
+{
+    mtxResult = mtx1 * mtx2;        //multiply and store the result
 
-**_Substraction_**
-
-```c#
-Matrix result = matrix1 - matrix2;
-```
-
-**_Multiplication_**
-
-```c#
-Matrix result1 = matrix1 * matrix2;
-Matrix result2 = matrix1 * 3;
-```
-
-**_Division_**
-
-```c#
-Matrix result = matrix1 / 3;
-```
-
-**_Transpose_**
-
-```c#
-Matrix result = ~matrix1;
-```
-
-**_Inverse_**
-
-```c#
-Matrix result = !matrix1;
-```
-
-**_Power_**
-
-```c#
-Matrix result = matrix1 ^ 3;
-```
-
-**_Determinant_**
-
-```c#
-float det = matrix1.Determinant();
-```
-
-**_Adjoint_**
-
-```c#
-Matrix adj = matrix1.Adjoint();
-```
-
-**_Minor_**
-
-```c#
-Matrix min = matrix1.Minor(1, 1);
+    Console.WriteLine(!mtxResult);  //print the inverse to screen
+}
+catch(MatrixException ex)
+{
+    Console.WriteLine(ex.Message);
+}
 ```
