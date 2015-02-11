@@ -1,14 +1,14 @@
-*Project Description*
+####Project Description
 A general purpose matrix class which can be used for easily performing matrix manupilation functions like Multiplication, Division, Addition, Substraction and finding Inverse, Determinant, Transpose etc.
 
-_Equality_
-{{
-bool result = matrix1 == matrix2;
-}}
-_Inequality_
-{{
-bool result = matrix1 != matrix2;
-}}
+**_Equality_**
+
+`bool result = matrix1 == matrix2;`
+
+**_Inequality_**
+
+`bool result = matrix1 != matrix2;`
+
 _Addition_
 {{
 Matrix result = matrix1 + matrix2;
