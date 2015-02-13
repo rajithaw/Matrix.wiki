@@ -1,3 +1,5 @@
+###API Reference
+
 **Properties**
 
 * Rows - Gets the number of rows in the matrix.
@@ -30,7 +32,7 @@
 * ~ Transpose
 * {"! Inverse"}
 
-**Examples**
+###Examples
 
 _Initializing a matrix object_
 
